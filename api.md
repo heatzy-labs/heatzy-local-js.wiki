@@ -121,8 +121,8 @@ Retourne une promesse contenant l'état décodé du Pilote ou du Pilote Pro.
 getState(device: GizwitsLanDevice, options?: GetStateOptions): Promise<PiloteState | PiloteProState>
 ```
 
-L'option facultative `simplify` vaut `false` par défaut. Sa valeur `true` est
-réservée pour une simplification future et ne modifie pas encore le résultat.
+L'option facultative `useAliases` vaut `false` par défaut. Sa valeur `true` est
+réservée pour l'utilisation future des alias et ne modifie pas encore le résultat.
 
 ## `sendCommand()`
 
