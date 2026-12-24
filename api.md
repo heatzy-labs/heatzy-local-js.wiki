@@ -127,6 +127,24 @@ getState(device: GizwitsLanDevice, options?: GetStateOptions): Promise<PiloteSta
 
 [En savoir plus sur les alias](aliases)
 
+## `subscribe()`
+
+Écoute les états publiés spontanément par un appareil connecté et les transmet
+décodés à `callback`. Ne lance pas de lecture initiale ; utilisez `getState()`
+pour obtenir immédiatement l'état actuel.
+
+```ts
+subscribe(device: GizwitsLanDevice, callback: (state) => void, options?: {useAliases?: boolean}): () => void
+```
+
+| Option       | Type      | Valeur par défaut |
+| ------------ | --------- | ----------------- |
+| `useAliases` | `boolean` | `false`           |
+
+La fonction retourne `unsubscribe()` : appelez-la pour arrêter l'écoute sans
+fermer la connexion. L'abonnement reste actif après une reconnexion TCP ; la
+session doit alors être réauthentifiée avec `device.login()`.
+
 ## `sendCommand()`
 
 Envoie une commande à un appareil connecté, en utilisant son codec produit.
@@ -136,10 +154,10 @@ Retourne une promesse de booléen : `true` si une réponse est reçue ou si une 
 sendCommand(device: GizwitsLanDevice, command: PiloteCommand | PiloteProCommand | WritableCommandAliases, options?: SendCommandOptions): Promise<boolean>
 ```
 
-| Option de `SendCommandOptions` | Type | Valeur par défaut |
-| --- | --- | --- |
-| `responseTimeout` | `number` | `1000` ms |
-| `useAliases` | `boolean` | `false` |
+| Option de `SendCommandOptions` | Type      | Valeur par défaut |
+| ------------------------------ | --------- | ----------------- |
+| `responseTimeout`              | `number`  | `1000` ms         |
+| `useAliases`                   | `boolean` | `false`           |
 
 Avec `useAliases: true`, les commandes acceptent les [alias commandables](aliases).
 
