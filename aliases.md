@@ -13,3 +13,8 @@ sinon, les datapoints d'origine restent disponibles.
 | `derogationTime` | `number` | Durée de la dérogation. | Entier ; unité selon le type de dérogation |
 | `localTime` | `string` | Heure locale indiquée par l'appareil. | Format `HH:MM`, de `00:00` à `23:59` |
 | `dayOfWeek` | `number` | Numéro du jour indiqué par l'appareil. | Entier de `1` à `7` |
+
+Ces alias peuvent être envoyés avec `sendCommand(..., {useAliases: true})` si le
+produit prend en charge leur écriture. Pour les appareils dont l'heure est
+codée par demi-heures, `localTime` est arrondi à la demi-heure inférieure
+à l'écriture (`18:45` devient `18:30`).

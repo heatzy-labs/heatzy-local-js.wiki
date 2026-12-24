@@ -133,8 +133,15 @@ Envoie une commande à un appareil connecté, en utilisant son codec produit.
 Retourne une promesse de booléen : `true` si une réponse est reçue ou si une relecture confirme la commande, `false` sinon.
 
 ```ts
-sendCommand(device: GizwitsLanDevice, command: PiloteCommand | PiloteProCommand, options?: SendCommandOptions): Promise<boolean>
+sendCommand(device: GizwitsLanDevice, command: PiloteCommand | PiloteProCommand | WritableCommandAliases, options?: SendCommandOptions): Promise<boolean>
 ```
+
+| Option de `SendCommandOptions` | Type | Valeur par défaut |
+| --- | --- | --- |
+| `responseTimeout` | `number` | `1000` ms |
+| `useAliases` | `boolean` | `false` |
+
+Avec `useAliases: true`, les commandes acceptent les [alias commandables](aliases).
 
 Sur le Pilote Pro, `time_week` peut être envoyé en commande. L'écriture de
 `time_hour` est désactivée tant que son encodage n'est pas clarifié ; sa lecture
