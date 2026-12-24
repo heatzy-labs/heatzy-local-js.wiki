@@ -8,4 +8,5 @@
 - [API Node.js](api)
 - [Protocole de communication local](protocole-de-communication)
 - [Encodage et décodage des trames](trames)
+- [Trames du Pilote C3](trames-pilote)
 - [Référence des codes `cmd` et `action`](codes-cmd-action)
