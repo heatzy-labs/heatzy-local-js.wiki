@@ -121,8 +121,17 @@ Retourne une promesse contenant l'état décodé du Pilote ou du Pilote Pro.
 getState(device: GizwitsLanDevice, options?: GetStateOptions): Promise<PiloteState | PiloteProState>
 ```
 
-L'option facultative `useAliases` vaut `false` par défaut. Sa valeur `true` est
-réservée pour l'utilisation future des alias et ne modifie pas encore le résultat.
+L'option facultative `useAliases` vaut `false` par défaut. Avec `true`, les
+alias disponibles du Pilote C3 remplacent leurs datapoints : `lock_switch` par
+`lock`, `timer_switch` par `programSwitch`, `derog_mode` par `derogation` et
+`derog_time` par `derogationTime` (valeur entière inchangée) et `time_hour` par
+`localTime` (heure de l'appareil au format `HH:MM`, par pas de 30 minutes).
+`time_week` est remplacé par `dayOfWeek`, un nombre de `1` à `7` conservant la valeur de l'appareil.
+Les 84 datapoints `p1_data1` à `p7_data12` sont regroupés dans `programs` :
+7 tableaux de 12 valeurs numériques, sans modification de ces valeurs.
+Si des datapoints de programmation manquent ou sont invalides, ils restent
+sous leurs noms d'origine. Les autres datapoints restent inchangés. Le Pilote Pro et les autres produits
+sans module d'alias conservent tous leurs datapoints d'origine.
 
 ## `sendCommand()`
 
